@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Ajuda ABNT2 em teclado americano</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;background:#1e2430;color:#eee;margin:20px}
+h1{font-size:20px}p{color:#bbb;font-size:14px}
+.kb{display:inline-block;background:#11151c;padding:12px;border-radius:10px}
+.row{display:flex;margin:4px 0}
+.k{width:56px;height:56px;margin:2px;background:#2d3545;border-radius:6px;position:relative;font-size:11px;box-shadow:0 2px 0 #000;transition:.1s}
+.k .us{position:absolute;left:5px;top:3px;color:#7f8ba0}
+.k .br{position:absolute;right:6px;bottom:4px;font-size:18px;color:#ffd75e;font-weight:bold}
+.k .alt{position:absolute;left:5px;bottom:4px;color:#6fd3ff}
+.k.diff{background:#3c4a63}.k.on{background:#ffb300}.k.on .br{color:#000}
+.w15{width:84px}.w175{width:98px}.w2{width:116px}.w225{width:130px}.w275{width:160px}.sp{width:380px}
+#out{margin-top:14px;font-size:22px;min-height:30px;color:#ffd75e}
+.leg span{margin-right:18px;font-size:13px}
+</style></head><body>
+<h1>Teclado americano (físico) → layout brasileiro ABNT2</h1>
+<p class="leg"><span style="color:#7f8ba0">cinza = tecla impressa (EUA)</span><span style="color:#ffd75e">amarelo = o que sai no ABNT2</span><span style="color:#6fd3ff">azul = AltGr (Alt direito)</span></p>
+<p>Configure o Windows com o layout <b>Português (Brasil ABNT2)</b> e pressione as teclas: a tecla correspondente acende. Teclas mais claras são as que mudam.</p>
+<div class="kb" id="kb"></div>
+<div id="out">Pressione uma tecla…</div>
+<p><b>Faltam no teclado americano:</b> a tecla <b>\ |</b> e a tecla <b>/ ?</b> do ABNT2. Use <b>AltGr+Q = /</b> e <b>AltGr+W = ?</b>. Para \ e |, o ABNT2 não tem atalho — veja a dica no chat (layout EUA-Internacional).</p>
+<script>
+// [code, US label, ABNT2 (normal shift), AltGr, classe largura]
+const rows=[
+[["Backquote","` ~","' \"",""],["Digit1","1 !","1 !","¹"],["Digit2","2 @","2 @","²"],["Digit3","3 #","3 #","³"],["Digit4","4 $","4 $","£"],["Digit5","5 %","5 %","¢"],["Digit6","6 ^","6 ¨","¬"],["Digit7","7 &","7 &",""],["Digit8","8 *","8 *",""],["Digit9","9 (","9 (",""],["Digit0","0 )","0 )",""],["Minus","- _","- _",""],["Equal","= +","= +","§"],["Backspace","⌫","⌫","","w2"]],
+[["Tab","Tab","Tab","","w15"],["KeyQ","Q","Q","/"],["KeyW","W","W","?"],["KeyE","E","E","°"],["KeyR","R","R",""],["KeyT","T","T",""],["KeyY","Y","Y",""],["KeyU","U","U",""],["KeyI","I","I",""],["KeyO","O","O",""],["KeyP","P","P",""],["BracketLeft","[ {","´ `",""],["BracketRight","] }","[ {","ª"],["Backslash","\\ |","] }","º","w15"]],
+[["CapsLock","Caps","Caps","","w175"],["KeyA","A","A",""],["KeyS","S","S",""],["KeyD","D","D",""],["KeyF","F","F",""],["KeyG","G","G",""],["KeyH","H","H",""],["KeyJ","J","J",""],["KeyK","K","K",""],["KeyL","L","L",""],["Semicolon","; :","Ç",""],["Quote","' \"","~ ^",""],["Enter","Enter","Enter","","w225"]],
+[["ShiftLeft","Shift","Shift","","w225"],["KeyZ","Z","Z",""],["KeyX","X","X",""],["KeyC","C","C","₢"],["KeyV","V","V",""],["KeyB","B","B",""],["KeyN","N","N",""],["KeyM","M","M",""],["Comma",", <",", <",""],["Period",". >",". >",""],["Slash","/ ?","; :",""],["ShiftRight","Shift","Shift","","w275"]],
+[["Space","Espaço","Espaço","","sp"]]];
+const kb=document.getElementById('kb'),map={};
+rows.forEach(r=>{const d=document.createElement('div');d.className='row';
+r.forEach(([c,us,br,alt,w])=>{const k=document.createElement('div');
+k.className='k '+(w||'')+(us!==br?' diff':'');
+k.innerHTML=`<span class="us">${us}</span><span class="br">${br}</span><span class="alt">${alt}</span>`;
+map[c]={el:k,us,br,alt};d.appendChild(k);});kb.appendChild(d);});
+document.addEventListener('keydown',e=>{const m=map[e.code];if(!m)return;e.preventDefault();
+m.el.classList.add('on');
+document.getElementById('out').textContent=`Tecla física "${m.us}" → ABNT2: ${m.br}${m.alt?'   |  AltGr: '+m.alt:''}`;});
+document.addEventListener('keyup',e=>{const m=map[e.code];if(m)m.el.classList.remove('on');});
+</script></body></html>
